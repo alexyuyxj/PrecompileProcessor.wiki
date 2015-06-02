@@ -1,1 +1,0 @@
-PrecompileProcessor(下文简称：pcp)是一个古老的工具，它只能在ant上运行，所以不要询问maven或者gradle版本。
