@@ -92,7 +92,7 @@ def{fieldName}
 
  保留字段    | 解释
  ----------- | ----
- pcp.version | 获取PCP的版本号，如0.11
+ pcp.version | 获取PCP的版本号，如1.0.0
  pcp.author  | 获取PCP的作者，为：Alex Yu
  pcp.email   | 获取PCP作者的E-mail，为：alexyu.yxj@gmail.com
  pcp.date    | 获取当前的日期
