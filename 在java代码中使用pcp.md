@@ -166,3 +166,63 @@ pcp的执行方法如下：
 
 * 启动控制台或终端
 * “java -jar pcp.jar <base-dir> <src-dir-name> <build-dir-name> [predefine-fields]”
+
+其中“base-dir”是即将被处理的项目的完整路径，“src-dir-name”是源码目录的名字，比方说“src”，“build-dir-name”是存放预处理后的文件的目录名称，如“build”。而后面的可选参数就是用来生成.define文件的了。这些参数的总量一定是2的整倍数，排列方式应该是“字段名1字段值1字段名2字段值2 ...”。pcp会读取所有的参数，并将“build-dir-name”后面的参数都保存到.define，然后移动.define到build-dir下。如：
+
+```
+java -jar pcp.jar c:\FileSharer src build osType Android
+```
+
+这行命令会启动pcp对目录为“c:\FileSharer”的项目“src”下的java代码进行预处理，并将预处理后的代码放到“c:\FileSharer\build”下，不过在执行预处理之前，pcp会先生成一个.define文件，往里面添加一行“//#define osType Android”。
+
+因为pcp会最先执行.define文件，于是当本例的代码被执行的时候，osType其实已经定义了，因此如果以上述的命令行执行预处理，会得到的结果是：
+
+``` java
+//#ifdef osType
+public FileSystemManager(OsType type) {
+System.out.println("Target System: def{osType}");
+defaultBufferSize = 1024 * 1024; // 1MB buffer
+//#if osType == Android
+defaultRoot = "/sdcard";
+defaultBufferSize = defaultBufferSize >> 3; // 128KB buffer
+//#elif osType == Linux
+//#=defaultRoot = "/home";
+//#endif
+}
+//#else
+//#=public FileSystemManager(OsType type) {
+//#=    defaultBufferSize = 1024 * 1024; // 1MB buffer
+//#=	switch (type) {
+//#=		case Linux: {
+//#=			defaultRoot = "/home";
+//#=		}
+//#=		break;
+//#=		case Android: {
+//#=			defaultRoot = "/sdcard";
+//#=			defaultBufferSize = defaultBufferSize >> 3; // 128KB buffer
+//#=		}
+//#=		break;
+//#=		default: {
+//#=			// include windows
+//#=		}
+//#=		break;
+//#=	}
+//#=}
+//#endif
+```
+
+代码格式会有点乱掉了，但是结果是正确的。
+
+##logf、logi和loge
+
+日志输出类命令是0.14以后的版本才提供的功能，包括logf、logi和loge，分别用于王文件或控制台输出日志。它们的格式分别为：
+
+``` java
+//#logf <fileName> <message>
+
+//#logi <infor>
+
+//#loge <error>
+```
+
+其中fileName是日志文件的完整路径，message、infor和error都是输出的消息。对于不同的控制台，logi和loge可能不同，但也可能看不出差别。
