@@ -16,6 +16,7 @@ pcp提供了一系列的task来实现基于Java代码的初级反射功能。分
 下面分组对这些task的语法和用法进行解释。
 
 # newref和getref
+
 ant的所有属性都是String，但是Java有各种数据类型。因此pcp在内部定义了一个对象池，将对象与其名称映射起来，使得ant脚本可以通过对象名称对对象进行各种操作。
 
 newref用于在pcp对象池中添加或修改一个对象。它只能接受Java的基本数据类型和String，而不能接受其它类型的数据。具体语法如下：
@@ -49,6 +50,31 @@ getref是通过对象名称获取其值，并赋值到一个ant的属性里面�
 此task会将任何对象都转成string再赋值给指定属性，但由于对象池中的对象并非都是基本类型或String，故如此转换并不一定可以得到对象的实际值，在使用时需要谨记。
 
 # class
+
+所有类都必须在注册后方能使用，class就是pcp用于注册一个类的task，其用法与Java的关键词import类似。为了编码方便，pcp默认会自己注册下列Java包中的类，因此在使用这些类之前，不需要调用class来注册：
+
+* java.lang
+* java.io
+* java.net
+* java.util
+* com.mob.tools
+* com.mob.tools.gui
+* com.mob.tools.log
+* com.mob.tools.network
+* com.mob.tools.utils
+
+class的语法如下：
+``` xml
+<calss name="自定义的类名" className="类的完整名称"/>
+```
+
+如：
+
+``` xml
+<calss name="MyTest" className="m.pcp.Test"/>
+```
+
+其中name是可选的，如果缺省，则name默认为类的名称，如上述例子若缺省，则name的实际值为“Test”。
 
 # newinst
 
