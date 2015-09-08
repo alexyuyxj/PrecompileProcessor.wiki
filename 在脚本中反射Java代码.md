@@ -15,4 +15,14 @@ pcp提供了一系列的task来实现基于Java代码的初级反射功能。分
 
 下面分组对这些task的语法和用法进行解释。
 
- 
+# newref和getref
+
+# class
+
+# newinst
+
+# smethod和imethod
+
+# sget、sset、iget和iset
+
+
