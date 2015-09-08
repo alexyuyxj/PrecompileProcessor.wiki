@@ -97,6 +97,34 @@ newinst用于构造一个新实例，具体语法为：
 
 # smethod和imethod
 
+smethod和imethod分别用于调用一个静态方法和一个实例方法。其语法分别为：
+
+``` xml
+<smethod className="类名" methodName="方法名" result="方法返回值在对象池中的名称">
+    <param reference="参数在对象池中的名称"/>
+    …
+</smethod>
+
+<imethod receiver="执行方法的实例在对象池中的名称" methodName="方法名" result="方法返回值在对象池中的名称">
+    <param reference="参数在对象池中的名称"/>
+    …
+</imethod>
+```
+
+其中的result不是必选，如果设置了，则会在在方法执行完毕后，在对象池中新建或者修改一个指定名称的对象。
+
 # sget、sset、iget和iset
 
+sget和iget分别用于获取一个静态字段和一个实例字段的值，sset和iset分别用于修改一个静态字段和一个实例字段的值。其语法分别为：
 
+``` xml
+<sget className="类名" fieldName="字段名" result="字段返回值在对象池中的名称"/>
+
+<iget receiver="拥有字段的实例在对象池中的名称" fieldName="字段名" result="字段返回值在对象池中的名称"/>
+
+<sset className="类名" fieldName="字段名" value="字段新值在对象池中的名称"/>
+
+<iset receiver="拥有字段的实例在对象池中的名称" fieldName="字段名" value="字段新值在对象池中的名称"/>
+```
+
+对于set的两个task，value值的类型，必须与指定字段的一致，否则将出错。
