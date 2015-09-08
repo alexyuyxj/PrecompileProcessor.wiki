@@ -78,6 +78,23 @@ class的语法如下：
 
 # newinst
 
+newinst用于构造一个新实例，具体语法为：
+
+```xml
+<newinst className="类名" result="新实例在对象池中的名称">
+    <param reference="参数在对象池中的名称"/>
+    …
+</newinst>
+```
+
+如：
+
+``` xml
+<newinst className="HashMap" result="map" />
+```
+
+意为构造一个叫做“map”的HashMap对象。
+
 # smethod和imethod
 
 # sget、sset、iget和iset
